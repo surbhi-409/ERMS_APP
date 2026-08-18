@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+
+.faq-header{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.faq-header h1{
+    color:#0F4C81;
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.faq-header p{
+    color:#666;
+    font-size:18px;
+}
+
+.search-box{
+    max-width:600px;
+    margin:35px auto;
+}
+
+.search-box input{
+    width:100%;
+    padding:15px 20px;
+    border:1px solid #ddd;
+    border-radius:50px;
+    font-size:16px;
+    outline:none;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.faq-container{
+    max-width:900px;
+    margin:auto;
+}
+
+details{
+    background:white;
+    margin-bottom:18px;
+    border-radius:10px;
+    box-shadow:0 6px 15px rgba(0,0,0,.08);
+    overflow:hidden;
+}
+
+summary{
+    cursor:pointer;
+    padding:20px 25px;
+    font-size:18px;
+    font-weight:600;
+    color:#0F4C81;
+    list-style:none;
+}
+
+summary::-webkit-details-marker{
+    display:none;
+}
+
+summary::after{
+    content:"+";
+    float:right;
+    font-size:22px;
+    font-weight:bold;
+}
+
+details[open] summary::after{
+    content:"−";
+}
+
+.answer{
+    padding:0 25px 22px;
+    color:#555;
+    line-height:1.8;
+}
+
+.support-section{
+    margin-top:70px;
+    background:#0F4C81;
+    color:white;
+    text-align:center;
+    padding:50px 30px;
+    border-radius:15px;
+}
+
+.support-section h2{
+    font-size:34px;
+    margin-bottom:15px;
+}
+
+.support-section p{
+    font-size:17px;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+.support-btn{
+    display:inline-block;
+    text-decoration:none;
+    background:#FFD166;
+    color:#222;
+    padding:12px 28px;
+    border-radius:6px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.support-btn:hover{
+    background:white;
+}
+
+</style>
+
+<!-- Header -->
+
+<section class="faq-header">
+
+<h1>Frequently Asked Questions</h1>
+
+<p>
+Find answers to the most common questions about the Employee Record Management System.
+</p>
+
+</section>
+
+<!-- Search -->
+
+<div class="search-box">
+
+<input type="text" placeholder="Search your question...">
+
+</div>
+
+<!-- FAQ -->
+
+<div class="faq-container">
+
+<details open>
+<summary>What is Employee Record Management System?</summary>
+<div class="answer">
+Employee Record Management System (ERMS) is a Django-based web application that helps organizations manage employee records efficiently. It allows administrators to add, edit, update, search, and delete employee information securely.
+</div>
+</details>
+
+<details>
+<summary>Can I add new employees?</summary>
+<div class="answer">
+Yes. The system allows administrators to add employee details such as name, department, designation, salary, email, phone number, and more.
+</div>
+</details>
+
+<details>
+<summary>Can employee information be updated later?</summary>
+<div class="answer">
+Absolutely. Existing employee records can be edited and updated whenever necessary without affecting other records.
+</div>
+</details>
+
+<details>
+<summary>Which database is used?</summary>
+<div class="answer">
+By default, the project uses SQLite. However, it can easily be migrated to MySQL or PostgreSQL for larger applications.
+</div>
+</details>
+
+<details>
+<summary>Is the system secure?</summary>
+<div class="answer">
+Yes. Django provides built-in security features including CSRF protection, authentication, SQL injection prevention, and secure password handling.
+</div>
+</details>
+
+<details>
+<summary>Can I search employee records?</summary>
+<div class="answer">
+Yes. The system can be extended with search and filtering features to quickly find employees by name, ID, department, or designation.
+</div>
+</details>
+
+<details>
+<summary>Is this project suitable for college submission?</summary>
+<div class="answer">
+Yes. This project demonstrates Django templates, routing, models, database integration, CRUD operations, and responsive UI, making it suitable for academic projects.
+</div>
+</details>
+
+</div>
+
+<!-- Support -->
+
+<section class="support-section">
+
+<h2>Still Need Help?</h2>
+
+<p>
+If your question is not listed above, our support team is here to help.
+Feel free to contact us and we'll get back to you as soon as possible.
+</p>
+
+<a href="{% url 'contact' %}" class="support-btn">
+Contact Support
+</a>
+
+</section>
+
+{% endblock %}

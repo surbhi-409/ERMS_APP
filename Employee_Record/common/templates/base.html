@@ -1,0 +1,268 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Employee Record Management System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#333;
+}
+
+/*================ NAVBAR ================*/
+
+header{
+    background:#0F4C81;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.navbar{
+
+    width:90%;
+    margin:auto;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    height:75px;
+
+}
+
+.logo{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+}
+
+.logo img{
+
+    width:45px;
+    height:45px;
+
+}
+
+.logo h2{
+
+    color:white;
+    font-size:24px;
+
+}
+
+nav ul{
+
+    display:flex;
+    list-style:none;
+
+}
+
+nav ul li{
+
+    margin-left:30px;
+
+}
+
+nav ul li a{
+
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+    transition:.3s;
+
+}
+
+nav ul li a:hover{
+
+    color:#ffd166;
+
+}
+
+/*================ MAIN CONTENT ================*/
+
+.container{
+
+    width:90%;
+    margin:40px auto;
+    min-height:600px;
+
+}
+
+/*================ BUTTON ================*/
+
+.btn{
+
+    display:inline-block;
+    padding:12px 28px;
+
+    background:#0F4C81;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:6px;
+
+    transition:.3s;
+
+}
+
+.btn:hover{
+
+    background:#08345a;
+
+}
+
+/*================ CARDS ================*/
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:25px;
+
+}
+
+.card{
+
+    background:white;
+
+    border-radius:10px;
+
+    padding:25px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+/*================ FOOTER ================*/
+
+footer{
+
+    margin-top:60px;
+
+    background:#0F4C81;
+
+    color:white;
+
+    text-align:center;
+
+    padding:18px;
+
+}
+
+/*================ RESPONSIVE ================*/
+
+@media(max-width:768px){
+
+.navbar{
+
+flex-direction:column;
+
+height:auto;
+
+padding:20px;
+
+}
+
+nav ul{
+
+flex-direction:column;
+
+text-align:center;
+
+margin-top:15px;
+
+}
+
+nav ul li{
+
+margin:12px 0;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="navbar">
+
+<div class="logo">
+
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="logo">
+
+<h2>ERMS</h2>
+
+</div>
+
+<nav>
+
+<ul>
+
+<li><a href="{% url 'home' %}">Home</a></li>
+
+<li><a href="{% url 'about' %}">About</a></li>
+
+<li><a href="{% url 'faq' %}">FAQ</a></li>
+
+<li><a href="{% url 'contact' %}">Contact</a></li>
+<li><a href="{% url 'login' %}">login</a></li>
+
+</ul>
+
+</nav>
+
+</div>
+
+</header>
+
+<div class="container">
+
+{% block content %}
+
+{% endblock %}
+
+</div>
+
+<footer>
+
+<p>
+© 2026 Employee Record Management System |
+Designed using Django Framework
+</p>
+
+</footer>
+
+</body>
+</html>

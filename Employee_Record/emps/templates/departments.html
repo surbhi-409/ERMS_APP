@@ -1,0 +1,197 @@
+{% extends "inner_base.html" %}
+
+{% block title %}
+Departments - ERMS
+{% endblock %}
+
+{% block content %}
+
+<style>
+    .department-page {
+        padding: 30px;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: auto;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .header h1 {
+        margin: 0;
+        color: #222;
+    }
+
+    .add-btn {
+        background: #198754;
+        color: white;
+        padding: 10px 16px;
+        text-decoration: none;
+        border-radius: 6px;
+    }
+
+    .add-btn:hover {
+        background: #157347;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th,
+    td {
+        padding: 14px;
+        border-bottom: 1px solid #ddd;
+        text-align: left;
+    }
+
+    th {
+        background: #212529;
+        color: white;
+    }
+
+    tr:hover {
+        background: #f8f9fa;
+    }
+
+    .active {
+        color: green;
+        font-weight: bold;
+    }
+
+    .inactive {
+        color: red;
+        font-weight: bold;
+    }
+
+    .action-btn {
+        padding: 7px 12px;
+        border-radius: 5px;
+        text-decoration: none;
+        margin-right: 4px;
+    }
+
+    .edit {
+        background: #ffc107;
+        color: black;
+    }
+
+    .delete {
+        background: #dc3545;
+        color: white;
+    }
+</style>
+
+
+<div class="department-page">
+
+    <div class="container">
+
+        <div class="header">
+
+            <h1>Department Management</h1>
+
+            <a href="{% url 'department_create' %}" class="add-btn">
+                + Add Department
+            </a>
+
+        </div>
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Department Name</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for department in departments %}
+
+                <tr>
+
+                    <td>
+                        {{ department.id }}
+                    </td>
+
+                    <td>
+                        <strong>{{ department.name }}</strong>
+                    </td>
+
+                    <td>
+                        {{ department.description }}
+                    </td>
+
+                    <td>
+
+                        {% if department.is_active %}
+
+                        <span class="active">
+                            Active
+                        </span>
+
+                        {% else %}
+
+                        <span class="inactive">
+                            Inactive
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <a href="{% url 'department_update' department.pk %}" class="action-btn edit">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'department_delete' department.pk %}" class="action-btn delete">
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="5" style="text-align:center;">
+                        No departments found.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

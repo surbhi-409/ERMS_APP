@@ -1,0 +1,109 @@
+{% extends "inner_base.html" %}
+
+{% block title %}
+Delete Employee - ERMS
+{% endblock %}
+
+{% block content %}
+
+<style>
+    .delete-page {
+        padding: 50px 30px;
+    }
+
+    .container {
+        max-width: 500px;
+        margin: auto;
+        background: white;
+        padding: 35px;
+        text-align: center;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+        color: #dc3545;
+        margin-bottom: 20px;
+    }
+
+    p {
+        margin: 12px 0;
+        color: #444;
+        font-size: 16px;
+    }
+
+    .btn {
+        padding: 11px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        margin: 10px 5px;
+        font-size: 14px;
+    }
+
+    .delete {
+        background: #dc3545;
+        color: white;
+    }
+
+    .delete:hover {
+        background: #bb2d3b;
+    }
+
+    .cancel {
+        background: #6c757d;
+        color: white;
+    }
+
+    .cancel:hover {
+        background: #565e64;
+    }
+
+    .warning {
+        font-size: 40px;
+        margin-bottom: 10px;
+    }
+</style>
+
+
+<div class="delete-page">
+
+    <div class="container">
+
+        <div class="warning">
+            ⚠️
+        </div>
+
+        <h1>Delete Employee?</h1>
+
+        <p>
+            Are you sure you want to delete
+            <strong>{{ employee.name }}</strong>?
+        </p>
+
+        <p>
+            Employee ID:
+            <strong>{{ employee.employee_id }}</strong>
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <button type="submit" class="btn delete">
+                Yes, Delete
+            </button>
+
+            <a href="{% url 'employee_list' %}" class="btn cancel">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

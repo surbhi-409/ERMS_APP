@@ -1,0 +1,114 @@
+{% extends 'inner_base.html' %}
+
+{% block title %}Department Details{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Department Details</h1>
+        <p>View department information.</p>
+    </div>
+
+    <a href="{% url 'department_list' %}" class="btn back">
+        ← Back
+    </a>
+</div>
+
+<div class="detail-card">
+
+    <div class="detail-row">
+        <span class="label">Department Name</span>
+        <span class="value">{{ department.name }}</span>
+    </div>
+
+    <div class="detail-row">
+        <span class="label">Description</span>
+        <span class="value">
+            {{ department.description|default:"No description available" }}
+        </span>
+    </div>
+
+    <div class="actions">
+
+        <a href="{% url 'department_update' department.pk %}"
+           class="btn edit">
+            Edit Department
+        </a>
+
+        <a href="{% url 'department_delete' department.pk %}"
+           class="btn delete">
+            Delete Department
+        </a>
+
+    </div>
+
+</div>
+
+<style>
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .page-header h1 {
+        margin: 0;
+    }
+
+    .page-header p {
+        color: #777;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 10px 16px;
+        border-radius: 6px;
+        text-decoration: none;
+        color: white;
+    }
+
+    .back {
+        background: #64748b;
+    }
+
+    .detail-card {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 3px 15px rgba(0,0,0,.08);
+    }
+
+    .detail-row {
+        display: flex;
+        padding: 18px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .label {
+        width: 200px;
+        font-weight: bold;
+        color: #555;
+    }
+
+    .value {
+        flex: 1;
+        color: #222;
+    }
+
+    .actions {
+        margin-top: 25px;
+    }
+
+    .edit {
+        background: #f59e0b;
+    }
+
+    .delete {
+        background: #dc2626;
+        margin-left: 8px;
+    }
+</style>
+
+{% endblock %}

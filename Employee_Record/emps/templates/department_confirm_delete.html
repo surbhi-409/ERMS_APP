@@ -1,0 +1,84 @@
+{% extends 'inner_base.html' %}
+
+{% block title %}Delete Department{% endblock %}
+
+{% block content %}
+
+<div class="delete-container">
+
+    <div class="warning-icon">
+        ⚠
+    </div>
+
+    <h1>Delete Department?</h1>
+
+    <p>
+        Are you sure you want to delete
+        <strong>{{ department.name }}</strong>?
+    </p>
+
+    <p class="warning-text">
+        This action cannot be undone.
+    </p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <button type="submit" class="delete-btn">
+            Yes, Delete
+        </button>
+
+        <a href="{% url 'department_list' %}" class="cancel-btn">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+<style>
+    .delete-container {
+        max-width: 500px;
+        margin: 60px auto;
+        background: white;
+        padding: 40px;
+        text-align: center;
+        border-radius: 12px;
+        box-shadow: 0 3px 15px rgba(0,0,0,.08);
+    }
+
+    .warning-icon {
+        font-size: 50px;
+        margin-bottom: 15px;
+    }
+
+    .delete-container h1 {
+        color: #dc2626;
+    }
+
+    .warning-text {
+        color: #dc2626;
+    }
+
+    .delete-btn {
+        background: #dc2626;
+        color: white;
+        border: none;
+        padding: 11px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .cancel-btn {
+        display: inline-block;
+        background: #64748b;
+        color: white;
+        padding: 11px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        margin-left: 8px;
+    }
+</style>
+
+{% endblock %}

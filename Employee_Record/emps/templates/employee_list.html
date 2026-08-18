@@ -1,0 +1,223 @@
+{% extends "inner_base.html" %}
+
+{% block title %}
+Employees - ERMS
+{% endblock %}
+
+{% block content %}
+
+<style>
+    .employee-page {
+        padding: 30px;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: auto;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    h1 {
+        margin: 0;
+        color: #222;
+    }
+
+    .btn {
+        text-decoration: none;
+        padding: 10px 16px;
+        border-radius: 6px;
+        color: white;
+        display: inline-block;
+        margin: 2px;
+        border: none;
+        cursor: pointer;
+    }
+
+    .add {
+        background: #198754;
+    }
+
+    .view {
+        background: #0d6efd;
+    }
+
+    .edit {
+        background: #ffc107;
+        color: #000;
+    }
+
+    .delete {
+        background: #dc3545;
+    }
+
+    .search-box {
+        display: flex;
+        margin-bottom: 20px;
+    }
+
+    .search-box input {
+        flex: 1;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px 0 0 6px;
+        outline: none;
+    }
+
+    .search-box button {
+        padding: 12px 20px;
+        background: #0d6efd;
+        color: white;
+        border: none;
+        border-radius: 0 6px 6px 0;
+        cursor: pointer;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        padding: 13px;
+        border-bottom: 1px solid #ddd;
+        text-align: left;
+    }
+
+    th {
+        background: #212529;
+        color: white;
+    }
+
+    tr:hover {
+        background: #f8f9fa;
+    }
+
+    .active {
+        color: green;
+        font-weight: bold;
+    }
+
+    .inactive {
+        color: red;
+        font-weight: bold;
+    }
+</style>
+
+<div class="employee-page">
+
+    <div class="container">
+
+        <div class="header">
+            <h1>Employee Management</h1>
+
+            <a href="{% url 'employee_create' %}" class="btn add">
+                + Add Employee
+            </a>
+        </div>
+
+        <form method="GET" class="search-box">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search by name, ID or department..."
+                value="{{ request.GET.search }}"
+            >
+
+            <button type="submit">
+                Search
+            </button>
+
+        </form>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Designation</th>
+                    <th>Salary</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for employee in employees %}
+
+                <tr>
+
+                    <td>{{ employee.employee_id }}</td>
+
+                    <td>{{ employee.name }}</td>
+
+                    <td>{{ employee.email }}</td>
+
+                    <td>{{ employee.department }}</td>
+
+                    <td>{{ employee.designation }}</td>
+
+                    <td>₹{{ employee.salary }}</td>
+
+                    <td>
+                        {% if employee.is_active %}
+                            <span class="active">Active</span>
+                        {% else %}
+                            <span class="inactive">Inactive</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+
+                        <a href="{% url 'employee_detail' employee.pk %}"
+                           class="btn view">
+                            View
+                        </a>
+
+                        <a href="{% url 'employee_update' employee.pk %}"
+                           class="btn edit">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'employee_delete' employee.pk %}"
+                           class="btn delete">
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="8" style="text-align:center;">
+                        No employees found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,164 @@
+{% extends "inner_base.html" %}
+
+{% block title %}
+forms |ERMS
+{% endblock %}
+
+{% block content %}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        margin: 0;
+        
+    }
+
+    .container {
+        max-width: 850px;
+        margin: auto;
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+        margin-bottom: 25px;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 7px;
+        font-weight: bold;
+    }
+
+    input,
+    textarea,
+    select {
+        width: 100%;
+        padding: 11px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        box-sizing: border-box;
+    }
+
+    .btn {
+        padding: 11px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .save {
+        background: #198754;
+        color: white;
+    }
+
+    .back {
+        background: #6c757d;
+        color: white;
+    }
+
+    .errorlist {
+        color: red;
+        list-style: none;
+        padding: 0;
+    }
+</style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>{{ title }}</h1>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <div class="form-group">
+                {{ form.employee_id.label_tag }}
+                {{ form.employee_id }}
+                {{ form.employee_id.errors }}
+            </div>
+
+            <div class="form-group">
+                {{ form.name.label_tag }}
+                {{ form.name }}
+                {{ form.name.errors }}
+            </div>
+
+            <div class="form-group">
+                {{ form.email.label_tag }}
+                {{ form.email }}
+                {{ form.email.errors }}
+            </div>
+
+            <div class="form-group">
+                {{ form.phone.label_tag }}
+                {{ form.phone }}
+                {{ form.phone.errors }}
+            </div>
+
+            <div class="form-group">
+                {{ form.department.label_tag }}
+                {{ form.department }}
+                {{ form.department.errors }}
+            </div>
+
+            <div class="form-group">
+                {{ form.designation.label_tag }}
+                {{ form.designation }}
+                {{ form.designation.errors }}
+            </div>
+
+            <div class="form-group">
+                {{ form.salary.label_tag }}
+                {{ form.salary }}
+                {{ form.salary.errors }}
+            </div>
+
+            <div class="form-group">
+                {{ form.joining_date.label_tag }}
+                {{ form.joining_date }}
+                {{ form.joining_date.errors }}
+            </div>
+
+            <div class="form-group">
+                {{ form.address.label_tag }}
+                {{ form.address }}
+                {{ form.address.errors }}
+            </div>
+
+            <div class="form-group">
+                {{ form.is_active }}
+                {{ form.is_active.label_tag }}
+            </div>
+
+            <button type="submit" class="btn save">
+                Save Employee
+            </button>
+
+            <a href="{% url 'employee_list' %}" class="btn back">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>
+{% endblock %}

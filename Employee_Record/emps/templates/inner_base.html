@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}ERMS{% endblock %}
+    </title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+        }
+
+        .navbar {
+            height: 65px;
+            background: #4f46e5;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .user {
+            font-size: 15px;
+        }
+
+        .layout {
+            display: flex;
+            min-height: calc(100vh - 65px);
+        }
+
+        .sidebar {
+            width: 230px;
+            background: #111827;
+            padding-top: 20px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #d1d5db;
+            text-decoration: none;
+            padding: 14px 22px;
+        }
+
+        .sidebar a:hover {
+            background: #374151;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <div class="logo">
+            ERMS
+        </div>
+
+        <div class="user">
+            Welcome, Admin 👤
+        </div>
+
+    </nav>
+
+
+    <div class="layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <!-- Dashboard -->
+            <a href="{% url 'dashboard' %}">
+                🏠 Dashboard
+            </a>
+
+
+            <!-- Employee List -->
+            <a href="{% url 'employee_list' %}">
+                👥 Employees
+            </a>
+
+
+            <!-- Add Employee -->
+            <a href="{% url 'employee_create' %}">
+                ➕ Add Employee
+            </a>
+
+
+            <!-- Departments -->
+            <a href="{% url 'departments' %}">
+                🏢 Departments
+            </a>
+
+
+            <!-- Reports -->
+            <a href="#">
+                📊 Reports
+            </a>
+
+
+            <!-- Settings -->
+            <a href="#">
+                ⚙️ Settings
+            </a>
+
+
+            <!-- Logout -->
+            <a href="{% url 'login' %}">
+                🚪 Logout
+            </a>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main">
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

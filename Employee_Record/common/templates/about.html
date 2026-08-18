@@ -1,0 +1,331 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+
+.about-banner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:50px;
+    flex-wrap:wrap;
+    margin-bottom:70px;
+}
+
+.about-text{
+    flex:1;
+}
+
+.about-text h1{
+    color:#0F4C81;
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+.about-text p{
+    color:#555;
+    line-height:1.9;
+    text-align:justify;
+    font-size:17px;
+}
+
+.about-image{
+    flex:1;
+    text-align:center;
+}
+
+.about-image img{
+    width:100%;
+    max-width:520px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.section-title h2{
+    color:#0F4C81;
+    font-size:34px;
+}
+
+.section-title p{
+    color:#666;
+    margin-top:10px;
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+    margin-bottom:60px;
+}
+
+.info-card{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.info-card:hover{
+    transform:translateY(-8px);
+}
+
+.info-card img{
+    width:70px;
+    margin-bottom:20px;
+}
+
+.info-card h3{
+    color:#0F4C81;
+    margin-bottom:15px;
+}
+
+.info-card p{
+    color:#666;
+    line-height:1.8;
+}
+
+.timeline{
+    margin-top:30px;
+}
+
+.timeline-item{
+    background:white;
+    border-left:5px solid #0F4C81;
+    padding:20px 25px;
+    margin-bottom:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    border-radius:8px;
+}
+
+.timeline-item h4{
+    color:#0F4C81;
+    margin-bottom:10px;
+}
+
+.team{
+    margin-top:60px;
+}
+
+.team-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.team-card{
+    background:white;
+    text-align:center;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.team-card img{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:15px;
+}
+
+.team-card h3{
+    color:#0F4C81;
+}
+
+.team-card p{
+    color:#777;
+    margin-top:8px;
+}
+
+</style>
+
+<!-- About Banner -->
+
+<section class="about-banner">
+
+<div class="about-text">
+
+<h1>About Our System</h1>
+
+<p>
+
+Employee Record Management System (ERMS) is a modern web application
+developed using Django. It provides organizations with an efficient,
+secure and centralized platform to maintain employee records.
+
+The system enables administrators to add, edit, update and remove
+employee information while ensuring data accuracy and improving
+organizational productivity.
+
+</p>
+
+</div>
+
+<div class="about-image">
+
+<img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=900" alt="Office">
+
+</div>
+
+</section>
+
+<!-- Mission Vision Values -->
+
+<div class="section-title">
+
+<h2>Mission, Vision & Values</h2>
+
+<p>Committed to simplifying employee management for every organization.</p>
+
+</div>
+
+<div class="info-grid">
+
+<div class="info-card">
+
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png">
+
+<h3>Our Mission</h3>
+
+<p>
+
+To provide a reliable and secure employee management solution that
+helps businesses streamline HR operations and reduce paperwork.
+
+</p>
+
+</div>
+
+<div class="info-card">
+
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+
+<h3>Our Vision</h3>
+
+<p>
+
+To become a trusted employee management platform that empowers
+organizations through digital transformation.
+
+</p>
+
+</div>
+
+<div class="info-card">
+
+<img src="https://cdn-icons-png.flaticon.com/512/190/190411.png">
+
+<h3>Core Values</h3>
+
+<p>
+
+Integrity, Security, Innovation, Simplicity and Customer Satisfaction
+are the principles behind every feature we build.
+
+</p>
+
+</div>
+
+</div>
+
+<!-- Timeline -->
+
+<div class="section-title">
+
+<h2>Project Journey</h2>
+
+<p>Development milestones of the Employee Record Management System.</p>
+
+</div>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<h4>Phase 1 — Planning</h4>
+<p>Requirement gathering, UI planning and database design.</p>
+</div>
+
+<div class="timeline-item">
+<h4>Phase 2 — Development</h4>
+<p>Implementation using Django, HTML, CSS and SQLite database.</p>
+</div>
+
+<div class="timeline-item">
+<h4>Phase 3 — Testing</h4>
+<p>Validation of employee CRUD operations and interface testing.</p>
+</div>
+
+<div class="timeline-item">
+<h4>Phase 4 — Deployment</h4>
+<p>Preparing the application for production and future enhancements.</p>
+</div>
+
+</div>
+
+<!-- Team -->
+
+<section class="team">
+
+<div class="section-title">
+
+<h2>Our Leadership Team</h2>
+
+<p>Experienced professionals dedicated to building quality software.</p>
+
+</div>
+
+<div class="team-grid">
+
+<div class="team-card">
+
+<img src="https://randomuser.me/api/portraits/men/32.jpg">
+
+<h3>Rahul Sharma</h3>
+
+<p>Project Manager</p>
+
+</div>
+
+<div class="team-card">
+
+<img src="https://randomuser.me/api/portraits/women/44.jpg">
+
+<h3>Priya Verma</h3>
+
+<p>HR Manager</p>
+
+</div>
+
+<div class="team-card">
+
+<img src="https://randomuser.me/api/portraits/men/55.jpg">
+
+<h3>Amit Kumar</h3>
+
+<p>Lead Developer</p>
+
+</div>
+
+<div class="team-card">
+
+<img src="https://randomuser.me/api/portraits/women/65.jpg">
+
+<h3>Neha Singh</h3>
+
+<p>Database Administrator</p>
+
+</div>
+
+</div>
+
+</section>
+
+{% endblock %}
